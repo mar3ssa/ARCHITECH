@@ -1,26 +1,51 @@
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: #f2ece1;
+  --color-paper: #fffdf9;
+  --color-sand: #efe8dc;
+  --color-terracotta: #b84a27;
+  --color-terracotta-dark: #96391c;
+  --color-on-terracotta: #ffffff;
+  --color-sage: #2f523b;
+  --color-sage-soft: #dce8df;
+  --color-umber: #241c18;
+  --color-umber-muted: #5c4f47;
+  --color-clay-border: #dfd5c5;
+  --font-display: var(--font-playfair);
+  --font-brand: var(--font-syne);
+  --font-body: var(--font-jakarta);
+  --font-mono: var(--font-space-mono);
+  --font-sans: var(--font-jakarta);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #efe8dc;
+  color: #241c18;
+  font-family: var(--font-jakarta), sans-serif;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
 }
