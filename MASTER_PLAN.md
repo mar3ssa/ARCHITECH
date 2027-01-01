@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Document | ARCHITECH Project Master Plan |
-| Version | 1.0 |
-| Date | 2026-12-28 |
+| Version | 1.1 |
+| Date | 2027-01-01 |
 | Status | Active planning document |
 | Purpose | Guide the product, code base, progress, security, maintenance, and development of ARCHITECH |
 
@@ -86,6 +86,67 @@ Every screen must work with touch. Measurements are stored in millimetres.
 7. Add walls with height and thickness, doors, windows, tape measure, 3D orbit view, push/pull for rectangles, copy, and rotate.
 8. Let users open and look around `.ifc` files with That Open Engine.
 9. Make the site installable from a phone browser as a PWA.
+
+### Revit-style 2D editor requirements
+
+These requirements come from the project owner's notes, "ARCHITECH 2D Page Features" (29 December 2026). All tools work in plan form, and measurements remain in millimetres.
+
+#### Drawing tools
+
+- **Wall:** use a thick double-line plan symbol. Length, thickness/width, height, start point, and end point must be editable. Provide **Draw / sketch** for free drawing and **Pre-drawn shapes** for square, rectangle, circle, and polygon. Each shape remains independently editable. Corners and edges snap together automatically; lines stay straight unless the user chooses otherwise.
+- **Line:** use a thin diagonal line with a dot at each end and draw lines on the plan.
+
+#### Fixtures and objects
+
+- **Door and Window:** use plan symbols, including a door swing arc and parallel window lines in a wall. Provide separate or shared buttons and a dropdown showing the different door and window types in plan form.
+
+#### Measuring and text
+
+- **Tape measure and dimensions:** measure, dimension, and calculate area, perimeter, angles, and related values. Dimensions appear automatically while a shape is drawn, stay visible afterwards by default, and can be switched off.
+- **Text:** use a capital **T** icon and allow text to be added to the project.
+
+#### Editing tools
+
+- **Select:** select any object.
+- **Move:** move a line, wall, object, or fixture to a new position.
+- **Copy, Cut, and Paste:** copy, cut, and paste objects.
+- **Rotate:** rotate any shape, wall, door, window, or other object to any angle. Show the angle while rotating and hide it after the object is fixed.
+- **Undo:** reverse the last action or actions, with a dropdown showing recent history.
+- **Erase:** delete a shape, fixture, or object.
+
+#### View tools
+
+- **Pan and zoom:** move around the plan and zoom in or out.
+- **Grid:** show automatically and allow the grid to be turned on or off.
+- **Layers:** provide separate layers for different floors with visibility controls.
+
+#### File tools
+
+- **Save:** save or update progress.
+- **Import:** import an image or drawing for tracing. Automatic detection may be attempted only with free, local browser code and must not require a paid service.
+- **Print:** print the project using browser printing.
+
+#### Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| Ctrl + C | Copy |
+| Ctrl + V | Paste |
+| Ctrl + X | Cut |
+| Ctrl + A | Select all |
+| Ctrl + Z | Undo |
+| Ctrl + S | Save |
+| Ctrl + P | Print |
+| WA | Wall |
+| LI | Line |
+| DR | Door |
+| WN | Window |
+| TX | Text |
+| MR | Measure |
+| DN | Dimension |
+| MO | Move |
+| RO | Rotate |
+| ER | Erase |
 
 ## 6. Non-goals for this version
 
@@ -207,7 +268,7 @@ A phase is not complete until the project owner confirms that it works.
 | 0: Setup | Next.js app, folders, `.env.example`, and `PROGRESS.md` | The home page opens | Complete |
 | 1: Accounts and files | Sign-up, login, logout, project folders, upload, download, and delete | Two test users cannot see each other's files | Not started |
 | 2: Put it online | Deploy to the free Vercel `vercel.app` address | The user can log in from a phone | Not started |
-| 3: 2D drawing | Grid, snapping, zoom, pan, drawing, selection, move, erase, undo, save, and reopen | A room drawn on a phone remains after reloading | Not started |
+| 3: 2D drawing | Revit-style drawing, fixtures, measuring, text, editing, view, file, and keyboard-shortcut tools in Section 5 | A room can be drawn, edited, measured, saved, and reopened on a phone; required shortcuts work | Not started |
 | 4: Walls and 3D | Walls, doors, windows, tape measure, 3D orbit, push/pull, copy, and rotate | A wall drawn in 2D appears correctly in 3D | Not started |
 | 5: IFC viewer | Open and explore `.ifc` files with That Open Engine | A sample IFC file displays | Not started |
 | 6: Mobile | Installable PWA | The site can be installed from a phone browser | Not started |
@@ -269,7 +330,7 @@ Follow this workflow for every task:
 | 0 | `npm run lint`, `npm run build`, and the home page opens |
 | 1 | Two test users cannot see each other's projects or files; upload, download, and delete work |
 | 2 | Login works from a phone through the free Vercel address |
-| 3 | A room drawn on a phone is still present after reloading |
+| 3 | Draw and edit a room with walls, a door, a window, text, and dimensions; test copy/cut/paste, rotate, undo, grid/layers, image import for tracing, save/reopen, print, and keyboard shortcuts on desktop and phone |
 | 4 | A wall drawn in 2D appears with the correct position and size in 3D |
 | 5 | A sample IFC file opens and can be explored |
 | 6 | The site can be installed from a phone browser |
@@ -338,3 +399,4 @@ This master plan should be reviewed after every phase and whenever the project s
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-28 | Initial project master plan |
+| 1.1 | 2027-01-01 | Added Revit-style 2D editor requirements and Phase 3 acceptance criteria |
